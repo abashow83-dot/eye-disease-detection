@@ -26,12 +26,11 @@ def predict_eye(image):
         "Confidence (%)": round(float(prediction[0][index]) * 100, 2)
     }
 
-demo = gr.Interface(
-    fn=predict_eye,
-    inputs=gr.Image(type="numpy", label="Upload Retina (Fundus) Image"),
-    outputs=gr.JSON(label="Prediction Result"),
-    title="Eye Disease Detection System",
-    description="AI-Based Eye Disease Classification"
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 10000)),
+    head='<meta name="google-site-verification" content="WrEe4eINCsyGIppZuc12jx8F9xXzmi20SyA-A658ZgY" />'
+
 )
 
 demo.launch(
